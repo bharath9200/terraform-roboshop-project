@@ -21,3 +21,10 @@ resource "aws_ssm_parameter" "database_subnets" {
   type  = "StringList"
   value = join(",", values(aws_subnet.database)[*].id)
 }
+
+
+resource "aws_ssm_parameter" "azs" {
+  name  = "/${var.project}/${var.env}/azs_ids"
+  type  = "StringList"
+  value = join(",", local.azs)
+}

@@ -36,10 +36,10 @@ resource "aws_subnet" "public" {
 }
 
 resource "aws_subnet" "database" {
-  vpc_id                  = aws_vpc.main.id
-  for_each                = local.database_subnet_map
-  cidr_block              = each.key
-  availability_zone       = each.value
+  vpc_id            = aws_vpc.main.id
+  for_each          = local.database_subnet_map
+  cidr_block        = each.key
+  availability_zone = each.value
   tags = merge(var.subnet_tags,
     {
       Name = "${local.env_name}-database-${each.value}"
@@ -71,7 +71,7 @@ resource "aws_route_table" "public" {
   }
 
   tags = merge(local.tags, { Name = "${local.env_name}-public-rt"
-})
+  })
 }
 
 
@@ -83,7 +83,7 @@ resource "aws_route_table" "private" {
     gateway_id = aws_nat_gateway.main.id
   }
 
-  tags = merge(local.tags, {Name = "${local.env_name}-private-rt"})
+  tags = merge(local.tags, { Name = "${local.env_name}-private-rt" })
 }
 
 resource "aws_route_table" "database" {
@@ -94,7 +94,7 @@ resource "aws_route_table" "database" {
     gateway_id = aws_nat_gateway.main.id
   }
 
-  tags = merge(local.tags, {Name = "${local.env_name}-database-rt"})
+  tags = merge(local.tags, { Name = "${local.env_name}-database-rt" })
 }
 
 
