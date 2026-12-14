@@ -19,7 +19,7 @@ resource "terraform_data" "redis" {
           host = aws_instance.redis.private_ip
         }
     provisioner "file" {
-        source = "${path.module}/bootstrap.sh.tf.tpl"
+        source = "${path.module}/bootstrap.sh.tpl"
         destination = "/tmp/bootstrap.sh"
     }
 
