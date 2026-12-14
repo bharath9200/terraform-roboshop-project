@@ -17,7 +17,7 @@ resource "terraform_data" "main" {
           host = aws_instance.mongodb.private_ip
         }
     provisioner "file" {
-        source = "${path.module}/bootstrap.sh.tf.tpl"
+        source = "${path.module}/bootstrap.sh.tftpl"
         destination = "/tmp/bootstrap.sh"
     }
 
