@@ -5,6 +5,8 @@ resource "aws_instance" "redis" {
   subnet_id              = local.database_subnet
   vpc_security_group_ids = [local.redis_sg]
 
+  tags = merge(local.tags, {Name = "${local.env_name}-redis"})
+
 }
 
 resource "terraform_data" "redis" {

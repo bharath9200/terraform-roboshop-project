@@ -3,4 +3,10 @@ locals {
   redis_sg = data.aws_ssm_parameter.redis_sg_id.value
   ami_id = data.aws_ami.main.id
   database_subnet = split("," , data.aws_ssm_parameter.database_subnets.value)[0]
+
+  env_name = "${var.project}-${var.env}"
+  tags = {
+    Environment = var.env
+    Project     = var.project
+  }
 }

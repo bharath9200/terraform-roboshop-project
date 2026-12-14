@@ -5,6 +5,8 @@ resource "aws_instance" "mongodb" {
   subnet_id              = local.database_subnet
   vpc_security_group_ids = [local.mongodb_sg]
 
+  tags = merge(local.tags, {Name = "${local.env_name}-mongodb"})
+
 }
 
 resource "terraform_data" "main" {
