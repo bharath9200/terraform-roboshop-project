@@ -15,10 +15,15 @@ data "aws_ami" "main" {
 }
 
 
-data "aws_ssm_parameter" "sg_id" {
+data "aws_ssm_parameter" "mongodb_sg_id" {
   name = "/${var.project}/${var.env}/mongodb_sg"
 }
 
 data "aws_ssm_parameter" "database_subnets" {
   name = "/${var.project}/${var.env}/database_subnet_ids"
+}
+
+
+data "aws_ssm_parameter" "redis_sg_id" {
+  name = "/${var.project}/${var.env}/redis_sg"
 }
