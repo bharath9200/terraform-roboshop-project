@@ -1,0 +1,5 @@
+locals {
+  mongodb_sg = data.aws_ssm_parameter.sg_id.value
+  ami_id = data.aws_ami.main.id
+  database_subnet = split("," , data.aws_ssm_parameter.database_subnets)[0]
+}
