@@ -19,7 +19,3 @@ variable "password" {
   type = string
   default = "DevOps321"
 }
-
-variable "component" {
-  type = string
-}

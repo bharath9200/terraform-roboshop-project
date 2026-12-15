@@ -8,7 +8,6 @@ resource "aws_instance" "mongodb" {
   tags = merge(local.tags, {Name = "${local.env_name}-mongodb"})
 
 }
-
 resource "terraform_data" "main" {
     triggers_replace = [aws_instance.mongodb.id]
 
@@ -22,8 +21,7 @@ resource "terraform_data" "main" {
         source = "${path.module}/bootstrap.sh.tftpl"
         destination = "/tmp/bootstrap.sh"
     }
-
     provisioner "remote-exec" {
-        inline = [ "chmod +x /tmp/bootstrap.sh" , "sudo sh /tmp/bootstrap.sh ${var.component} ${var.env}" ]       
+        inline = [ "chmod +x /tmp/bootstrap.sh" , "sudo sh /tmp/bootstrap.sh mongodb ${var.env}" ]       
     }
 }
