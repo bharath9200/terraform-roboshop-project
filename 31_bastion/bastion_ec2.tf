@@ -10,7 +10,7 @@ resource "aws_instance" "bastion" {
 
   user_data = templatefile("${path.module}/bootstrap.sh.tftpl", {
   partition_number = 4
-  disk_size = 20
+  disk_size = 30
 })
 
   root_block_device {

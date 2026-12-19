@@ -1,3 +1,3 @@
 project       = "Devfolio"
 env           = "dev"
-instance_type = "t3.small"
+instance_type = "c7i-flex.large"
