@@ -3,7 +3,7 @@ component=$1
 env=$2
 sudo dnf install ansible -y
 cd /tmp
-git clone https://github.com/bharath9200/anisble-roles.git
+git clone https://github.com/bharath9200/ansible-roles.git
 cd anisble-roles
 git pull
 ansible-playbook -e component=$component main.yaml
