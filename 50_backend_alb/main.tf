@@ -12,10 +12,6 @@ resource "aws_lb" "backend" {
 
 
 
-resource "aws_lb" "front_end" {
-  # ...
-}
-
 resource "aws_lb_listener" "backend" {
   load_balancer_arn = aws_lb.backend.arn
   port              = "80"
@@ -31,4 +27,19 @@ resource "aws_lb_listener" "backend" {
     }
   }
 }
+
+
+resource "aws_route53_record" "main" {
+  zone_id = var.zone_id
+  name    = var.domain_name
+  type    = "A"
+
+  alias {
+    name                   = aws_lb.backend.dns_name
+    zone_id                = var.zone_id
+    evaluate_target_health = true
+  }
+  allow_overwrite = true
+}
+
 
