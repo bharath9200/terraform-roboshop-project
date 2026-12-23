@@ -8,7 +8,7 @@ resource "aws_instance" "mongodb" {
   tags = merge(local.tags, {Name = "${local.env_name}-mongodb"})
 
 }
-resource "terraform_data" "main" {
+resource "terraform_data" "mongodb" {
     triggers_replace = [aws_instance.mongodb.id]
 
     connection {
