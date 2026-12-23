@@ -19,3 +19,11 @@ variable "password" {
   type = string
   default = "DevOps321"
 }
+
+variable "zone_id" {
+  type = string
+}
+
+variable "domain_name" {
+  type = string
+}

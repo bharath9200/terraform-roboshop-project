@@ -1,0 +1,6 @@
+project       = "Devfolio"
+env           = "dev"
+domain_name = "bharathnellutla.online"
+user_name = "ec2-user"
+password = "DevOps321"
+zone_id = "Z00139541I8LTKNQMH6GP"

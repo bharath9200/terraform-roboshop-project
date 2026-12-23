@@ -1,4 +1,4 @@
 project       = "Devfolio"
 env           = "dev"
-zone_id = "Z05663543L2TXW5KD6Z0M"
+zone_id = "Z00139541I8LTKNQMH6GP"
 domain_name = "bharathnellutla.online"
