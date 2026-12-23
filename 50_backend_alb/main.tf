@@ -31,7 +31,7 @@ resource "aws_lb_listener" "backend" {
 
 resource "aws_route53_record" "main" {
   zone_id = var.zone_id
-  name    = var.domain_name
+  name    = "backend-alb.${var.domain_name}"
   type    = "A"
 
   alias {
