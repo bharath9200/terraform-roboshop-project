@@ -19,7 +19,7 @@ resource "terraform_data" "mysql" {
           host = aws_instance.mysql.private_ip
         }
     provisioner "file" {
-        source = "${path.module}/bootstrap.sh.tpl"
+        source = "${path.module}/bootstrap.sh.tftpl"
         destination = "/tmp/bootstrap.sh"
     }
 
