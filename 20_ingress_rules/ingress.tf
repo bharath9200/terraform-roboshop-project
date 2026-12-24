@@ -153,14 +153,68 @@ resource "aws_vpc_security_group_ingress_rule" "payment_backend_alb" {
   to_port           = 8080
 }
 
+#BACKEND_ALB FROM PAYMENT
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_payment" {
+  security_group_id = data.aws_ssm_parameter.sg_id["backend_alb"].value
+  referenced_security_group_id = data.aws_ssm_parameter.sg_id["payment"].value
+  from_port         = 80
+  ip_protocol       = "tcp"
+  to_port           = 80
+}
+
+#BACKEND_ALB FROM SHIPPING
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_shipping" {
+  security_group_id = data.aws_ssm_parameter.sg_id["backend_alb"].value
+  referenced_security_group_id = data.aws_ssm_parameter.sg_id["shipping"].value
+  from_port         = 80
+  ip_protocol       = "tcp"
+  to_port           = 80
+}
+
+#BACKEND_ALB FROM USER
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_user" {
+  security_group_id = data.aws_ssm_parameter.sg_id["backend_alb"].value
+  referenced_security_group_id = data.aws_ssm_parameter.sg_id["user"].value
+  from_port         = 80
+  ip_protocol       = "tcp"
+  to_port           = 80
+}
+
+#BACKEND_ALB FROM CART
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_cart" {
+  security_group_id = data.aws_ssm_parameter.sg_id["backend_alb"].value
+  referenced_security_group_id = data.aws_ssm_parameter.sg_id["cart"].value
+  from_port         = 80
+  ip_protocol       = "tcp"
+  to_port           = 80
+}
+
+#BACKEND_ALB FROM CATALOGUE
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_catalogue" {
+  security_group_id = data.aws_ssm_parameter.sg_id["backend_alb"].value
+  referenced_security_group_id = data.aws_ssm_parameter.sg_id["catalogue"].value
+  from_port         = 80
+  ip_protocol       = "tcp"
+  to_port           = 80
+}
+
 
 #BACKEND_ALB FROM FRONTEND
 resource "aws_vpc_security_group_ingress_rule" "backend_alb_frontend" {
   security_group_id = data.aws_ssm_parameter.sg_id["backend_alb"].value
   referenced_security_group_id = data.aws_ssm_parameter.sg_id["frontend"].value
-  from_port         = 8080
+  from_port         = 80
   ip_protocol       = "tcp"
-  to_port           = 8080
+  to_port           = 80
+}
+
+#BACKEND_ALB FROM BASTION
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_frontend" {
+  security_group_id = data.aws_ssm_parameter.sg_id["backend_alb"].value
+  referenced_security_group_id = data.aws_ssm_parameter.sg_id["frontend"].value
+  from_port         = 80
+  ip_protocol       = "tcp"
+  to_port           = 80
 }
 
 
@@ -174,12 +228,21 @@ resource "aws_vpc_security_group_ingress_rule" "frontend_frontend_alb" {
 }
 
 
-#FRONTEND_ALB FROM ANYWHERE
-resource "aws_vpc_security_group_ingress_rule" "frontend_alb_anywhere" {
+#FRONTEND_ALB FROM ANYWHERE (HTTP)
+resource "aws_vpc_security_group_ingress_rule" "frontend_alb_http" {
   security_group_id = data.aws_ssm_parameter.sg_id["frontend_alb"].value
-  from_port         = 8080
+  from_port         = 80
   ip_protocol       = "tcp"
-  to_port           = 8080
+  to_port           = 80
+  cidr_ipv4 =  "0.0.0.0/0"
+}
+
+#FRONTEND_ALB FROM ANYWHERE (HTTPS)
+resource "aws_vpc_security_group_ingress_rule" "frontend_alb_https" {
+  security_group_id = data.aws_ssm_parameter.sg_id["frontend_alb"].value
+  from_port         = 443
+  ip_protocol       = "tcp"
+  to_port           = 443
   cidr_ipv4 =  "0.0.0.0/0"
 }
 
