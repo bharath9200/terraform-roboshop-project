@@ -49,7 +49,7 @@ resource "aws_launch_template" "catalogue" {
 
   instance_type = "t3.micro"
 
-  vpc_security_group_ids = local.catalogue_sg
+  vpc_security_group_ids = [local.catalogue_sg]
 }
 
 resource "aws_lb_target_group" "catalogue" {
