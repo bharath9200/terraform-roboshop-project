@@ -2,7 +2,7 @@
 resource "aws_instance" "catalogue" {
   ami                    = local.ami_id
   instance_type          = var.instance_type
-  subnet_id              = local.private_subnet[0]
+  subnet_id              = local.private_subnet
   vpc_security_group_ids = local.catalogue_sg
 
   tags = merge(local.tags, {Name = "${local.env_name}-catalogue"})
@@ -118,7 +118,7 @@ resource "aws_autoscaling_group" "catalogue" {
     id      = aws_launch_template.catalogue.id
      version = "$Latest"
    }
-  vpc_zone_identifier       = local.private_subnet
+  vpc_zone_identifier       = local.private_subnets
 
 
   dynamic "tag" {
