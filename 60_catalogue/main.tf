@@ -159,4 +159,3 @@ resource "terraform_data" "catalogue_delete" {
   }
     depends_on = [aws_autoscaling_policy.catalogue]
 }
-
