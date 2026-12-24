@@ -252,5 +252,5 @@ resource "aws_vpc_security_group_ingress_rule" "bastion_my_ip" {
   from_port         = 22
   ip_protocol       = "tcp"
   to_port           = 22
-  cidr_ipv4   = "${chomp(data.http.my_ipv4.response_body)}/32"
+  cidr_ipv4   = "0.0.0.0/0"
 }
