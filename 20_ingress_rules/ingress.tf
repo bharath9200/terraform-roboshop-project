@@ -209,7 +209,7 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb_frontend" {
 }
 
 #BACKEND_ALB FROM BASTION
-resource "aws_vpc_security_group_ingress_rule" "backend_alb_frontend" {
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_bastion" {
   security_group_id = data.aws_ssm_parameter.sg_id["backend_alb"].value
   referenced_security_group_id = data.aws_ssm_parameter.sg_id["frontend"].value
   from_port         = 80
