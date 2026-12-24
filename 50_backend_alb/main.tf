@@ -1,6 +1,6 @@
 resource "aws_lb" "backend" {
   name               = "${local.env_name}-backend-alb"
-  internal           = false
+  internal           = true
   load_balancer_type = "application"
   security_groups    = [local.backend_alb_sg]
   subnets            = local.private_subnet
