@@ -3,7 +3,7 @@ resource "aws_instance" "catalogue" {
   ami                    = local.ami_id
   instance_type          = var.instance_type
   subnet_id              = local.private_subnet
-  vpc_security_group_ids = [local.catalogue_sg]
+  vpc_security_group_ids = local.catalogue_sg
 
   tags = merge(local.tags, {Name = "${local.env_name}-catalogue"})
 
