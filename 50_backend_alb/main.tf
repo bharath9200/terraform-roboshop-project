@@ -33,7 +33,6 @@ resource "aws_route53_record" "main" {
   zone_id = var.zone_id
   name    = "*.backend-alb-${var.env}.${var.domain_name}"
   type    = "A"
-  ttl = 5
 
   alias {
     name                   = aws_lb.backend.dns_name
