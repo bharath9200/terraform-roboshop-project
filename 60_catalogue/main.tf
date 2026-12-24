@@ -74,7 +74,7 @@ resource "aws_lb_target_group" "catalogue" {
 
 #Listener rule to send the traffic from BACKEND ALB TO CATALOGUE
 resource "aws_lb_listener_rule" "catalogue" {
-  listener_arn = aws_lb_listener.backend.arn
+  listener_arn = local.backend_alb_listener_arn
   priority     = 10
 
   action {
@@ -104,7 +104,7 @@ resource "aws_lb_listener_rule" "catalogue" {
 # }
 
 
-resource "aws_autoscaling_group" "catlogue" {
+resource "aws_autoscaling_group" "catalogue" {
   name                      = "${var.project}-${var.env}-catalogue-asg"
   max_size                  = 1
   min_size                  = 1
