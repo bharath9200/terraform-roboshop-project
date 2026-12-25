@@ -9,7 +9,7 @@ terraform {
   backend "s3" {
     region       = "us-east-1"
     bucket       = "bharath-roboshop-dev-vpc"
-    key          = "dev/backend_alb/terraform.tfstate"
+    key          = "dev/frontend__alb/terraform.tfstate"
     encrypt      = true
     use_lockfile = true
   }
