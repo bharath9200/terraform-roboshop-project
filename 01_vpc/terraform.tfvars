@@ -1,5 +1,5 @@
 vpc_cidr             = "10.110.0.0/16"
-project              = "Devfolio"
+project              = "roboshop"
 env                  = "dev"
 public_subnet_cidr   = ["10.110.1.0/24", "10.110.2.0/24"]
 private_subnet_cidr  = ["10.110.11.0/24", "10.110.12.0/24"]
