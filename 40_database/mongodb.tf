@@ -18,7 +18,7 @@ resource "terraform_data" "mongodb" {
           host = aws_instance.mongodb.private_ip
         }
     provisioner "file" {
-        source = "${path.module}/bootstrap.sh.tftpl"
+        source = "${path.module}/bootstrap.sh"
         destination = "/tmp/bootstrap.sh"
     }
     provisioner "remote-exec" {

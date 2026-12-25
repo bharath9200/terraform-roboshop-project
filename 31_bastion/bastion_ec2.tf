@@ -8,7 +8,7 @@ resource "aws_instance" "bastion" {
 
   tags = merge(local.tags, {Name = "${local.env_name}-bastion"})
 
-  user_data = templatefile("${path.module}/bootstrap.sh.tftpl", {
+  user_data = templatefile("${path.module}/bootstrap.sh", {
   partition_number = 4
   disk_size = 30
 })
