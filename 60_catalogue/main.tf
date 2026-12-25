@@ -9,7 +9,6 @@ resource "aws_instance" "catalogue" {
 
 }
 
-
 resource "terraform_data" "catalogue" {
     triggers_replace = [aws_instance.catalogue.id]
 
@@ -20,7 +19,7 @@ resource "terraform_data" "catalogue" {
           host = aws_instance.catalogue.private_ip
         }
     provisioner "file" {
-        source = "${path.module}/bootstrap.sh.tftpl"
+        source = "${path.module}/bootstrap.sh"
         destination = "/tmp/bootstrap.sh"
     }
     provisioner "remote-exec" {

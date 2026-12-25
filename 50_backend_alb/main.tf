@@ -29,7 +29,7 @@ resource "aws_lb_listener" "backend" {
 }
 
 
-resource "aws_route53_record" "main" {
+resource "aws_route53_record" "backend" {
   zone_id = var.zone_id
   name    = "*.backend-alb-${var.env}.${var.domain_name}"
   type    = "A"
