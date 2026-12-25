@@ -3,4 +3,13 @@ module "backend" {
     for_each = var.products
     products = each.key
     listener_priority = each.value
+    domain_name = var.domain.name
+    project       = var.project
+    env = var.env
+    user_name = var.user_name
+    password = var.password
+    zone_id = var.zone_id
+    instance_type = var.instance.type
+    app_version = var.app_version
+
 }
