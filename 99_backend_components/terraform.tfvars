@@ -7,8 +7,7 @@ zone_id = "Z04232552J70E29JPT0LH"
 instance_type = "t3.micro"
 app_version = "v4"
 
-products = {"catalogue": "10", 
-            "user": "15", 
+products = {"user": "15", 
             "cart": "20", 
             "shipping": "25", 
             "payment": "30",
