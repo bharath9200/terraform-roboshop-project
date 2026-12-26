@@ -222,9 +222,9 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb_bastion" {
 resource "aws_vpc_security_group_ingress_rule" "frontend_frontend_alb" {
   security_group_id = data.aws_ssm_parameter.sg_id["frontend"].value
   referenced_security_group_id = data.aws_ssm_parameter.sg_id["frontend_alb"].value
-  from_port         = 8080
+  from_port         = 80
   ip_protocol       = "tcp"
-  to_port           = 8080
+  to_port           = 80
 }
 
 
