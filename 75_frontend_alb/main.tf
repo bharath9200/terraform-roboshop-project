@@ -12,10 +12,28 @@ resource "aws_lb" "frontend" {
 
 
 
-resource "aws_lb_listener" "frontend" {
-  load_balancer_arn = aws_lb.frontend.arn
-  port              = "80"
-  protocol          = "HTTP"
+# resource "aws_lb_listener" "frontend" {
+#   load_balancer_arn = aws_lb.frontend.arn
+#   port              = "80"
+#   protocol          = "HTTP"
+
+#   default_action {
+#     type = "fixed-response"
+
+#     fixed_response {
+#       content_type = "text/html"
+#       message_body = "<h1>Hello Bharath, Iam a frontend load balancer</h1>"
+#       status_code  = "200"
+#     }
+#   }
+# }
+
+resource "aws_lb_listener" "frontend_https" {
+  load_balancer_arn = aws_lb.front_end.arn
+  port              = "443"
+  protocol          = "HTTPS"
+  ssl_policy        = "ELBSecurityPolicy-2016-08"
+  certificate_arn   = local.aws_certificate_arn
 
   default_action {
     type = "fixed-response"

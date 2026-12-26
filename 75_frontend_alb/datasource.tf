@@ -7,4 +7,7 @@ data "aws_ssm_parameter" "public_subnets" {
   name = "/${var.project}/${var.env}/public_subnet_ids"
 }
 
+data "aws_ssm_parameter" "aws_certificate_arn" {
+  name  = "/${var.project}/${var.env}/aws_acm_certificate_validation.main.certificate_arn"
+}
 
